@@ -89,10 +89,10 @@ function tunnelMesh() {
   const cx = new Float32Array(pos.length); for (let i = 0; i <= N; i++) { frame(S0 + i / N * (LEN - S0), f); for (let k = 0; k <= K; k++) { const o = (i * (K + 1) + k) * 3; cx[o] = f.p.x; cx[o + 1] = f.p.y; cx[o + 2] = f.p.z; } }
   full.setAttribute('mid', new THREE.BufferAttribute(cx, 3));
   const mat = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { ...U, uPal: { value: [].concat(...THEME.map((t) => t.slice(0, 3))) }, uHot: { value: HOT.slice(0, 3) } },
-    vertexShader: `attribute vec2 st;attribute vec3 mid,tan;varying vec3 vP,vN,vT;varying vec2 vS;varying float vZ,vH,vG;uniform float uOpen[5],uCalm[5],uT,uBeat;
+    vertexShader: `attribute vec2 st;attribute vec3 mid,tan;varying vec3 vP,vN,vT;varying vec2 vS;varying float vZ,vH,vG;uniform float uOpen[5],uCalm[5],uT;
 void main(){vS=st;vec3 p=position;float g=0.,h=0.;
  for(int i=0;i<5;i++){float c=${STATION[0]}.+95.*float(i);float w=exp(-pow((st.x-c-${GATE}.)/7.,2.));g+=w*(1.-uOpen[i]);h+=(1.-uCalm[i])*smoothstep(c-46.,c-24.,st.x)*(1.-smoothstep(c+44.,c+52.,st.x));}
- float puff=g*(.80+.05*sin(uT*3.)+.05*sin(st.y*50.27+st.x*.4))+.03*h*sin(uT*2.2+st.x*.35)+.025*uBeat;
+ float puff=g*(.80+.02*sin(uT*1.1)+.05*sin(st.y*50.27+st.x*.4))+.010*h*sin(uT*.9+st.x*.12);
  p=mix(p,mid,puff);vP=p;vN=normal;vT=tan;vH=h;vG=g;vec4 m=viewMatrix*vec4(p,1.);vZ=-m.z;gl_Position=projectionMatrix*m;}`,
     fragmentShader: `precision highp float;varying vec3 vP,vN,vT;varying vec2 vS;varying float vZ,vH,vG;uniform sampler2D uNoise;uniform vec3 uPal[15],uHot[3];${LIGHT}
 vec3 pal(int j,float z){float a=floor(z);float f=smoothstep(.25,.75,z-a);int i=int(a);vec3 A=uPal[0],B=uPal[0];for(int k=0;k<5;k++){if(k==i)A=uPal[k*3+j];if(k==i+1||(k==4&&i>=4))B=uPal[k*3+j];}return mix(A,B,f);}
@@ -122,7 +122,7 @@ export function organic(col, rim, { emis = 0, inst = false, alpha = 1, rimK = 1.
   const u = { ...U, uCol: { value: C(col) }, uRim: { value: C(rim) }, uE: { value: emis }, uA: { value: alpha }, uPuff: { value: 0 }, uShiver: { value: 0 }, uK: { value: rimK }, uSp: { value: spec }, uX: { value: tex } };
   return new THREE.ShaderMaterial({ uniforms: u, transparent: alpha < 1, depthWrite: alpha >= 1,
     vertexShader: `attribute vec4 ao;varying vec3 vP,vN,vO;varying float vZ,vA;uniform float uPuff,uShiver,uT;
-void main(){vec3 p=position+normal*(uPuff+uShiver*sin(uT*31.+position.y*9.+position.x*7.));vO=position;mat4 m=modelMatrix;
+void main(){vec3 p=position+normal*(uPuff+uShiver*sin(uT*7.+position.y*9.+position.x*7.));vO=position;mat4 m=modelMatrix;
 #ifdef USE_INSTANCING
  m=m*instanceMatrix;
 #endif

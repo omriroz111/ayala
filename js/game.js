@@ -69,7 +69,7 @@ function buildSets(r, props) {
   { // lungs: bunches of air sacs
     const o = group(1), m = organic('#4d7dff', '#8ff6ff', { emis: .10, rimK: 1.5 }), vm = organic('#5fe8ff', '#ffffff', { emis: .85, rimK: .5, tex: 0 }), ga = geo('alveoli'), gv = geo('alveoli_veins'), L = [];
     [[6.2, 1.6, 15, 1.75, 2.0], [-5.6, 3.4, 17, 1.9, -2.2], [5.2, -5.4, 20, 1.6, .9], [-6.4, -4.6, 18, 1.6, -1.0], [.6, 7.2, 22, 1.7, 3.0], [8.6, 5.8, 25, 1.7, 2.4], [-9.4, .4, 27, 2.0, -1.6]].forEach(([x, y, z, k, rz], j) => { const a = new THREE.Group(); a.add(new THREE.Mesh(ga, m), new THREE.Mesh(gv, vm)); a.position.set(x, y, z); a.rotation.set(-Math.PI / 2 + 1.35, j * 1.3, Math.atan2(-x, y) , 'ZXY'); a.userData = { k, j }; o.add(a); L.push(a); });
-    sets[1] = { o, L, glow: V(0, 0, 18), gc: ['#ff3a20', '#4fd8ff'], reset() {}, update(dt, t) { const c = calm[1]; m.uniforms.uCol.value.set('#c8261c').lerp(C('#4d7dff'), c); m.uniforms.uRim.value.set('#ff8a4a').lerp(C('#8ff6ff'), c); m.uniforms.uShiver.value = (1 - c) * .018; vm.uniforms.uCol.value.set('#ff5a30').lerp(C('#5fe8ff'), c); for (const a of L) { const b = Math.sin(t * lerp(5.5, 1.5, c) + a.userData.j * .3); a.scale.setScalar(a.userData.k * lerp(.62 + b * .02, 1.06 + b * .11, c)); } } };
+    sets[1] = { o, L, glow: V(0, 0, 18), gc: ['#ff3a20', '#4fd8ff'], reset() {}, update(dt, t) { const c = calm[1]; m.uniforms.uCol.value.set('#c8261c').lerp(C('#4d7dff'), c); m.uniforms.uRim.value.set('#ff8a4a').lerp(C('#8ff6ff'), c); m.uniforms.uShiver.value = (1 - c) * .012; vm.uniforms.uCol.value.set('#ff5a30').lerp(C('#5fe8ff'), c); for (const a of L) { const b = Math.sin(t * lerp(5.5, 1.5, c) + a.userData.j * .3); a.scale.setScalar(a.userData.k * lerp(.62 + b * .02, 1.06 + b * .11, c)); } } };
   }
   { // stomach: an acid sea
     const o = group(2), m = new THREE.ShaderMaterial({ side: THREE.DoubleSide, transparent: true, uniforms: { ...U, uC: { value: 0 }, uA: { value: C('#ff6a10') }, uB: { value: C('#b8ff3a') } },
@@ -85,13 +85,13 @@ function buildSets(r, props) {
     const pen = new THREE.Group(), body = props.getObjectByName('epipen_yellow'); body.position.set(0, 0, 0); body.rotation.set(0, Math.PI, 0); body.traverse((x) => { if (x.isMesh) { x.material = x.material.clone(); x.material.envMap = T.env; x.material.fog = false; x.material.emissive = C('#ffb400'); x.material.emissiveIntensity = .10; } }); pen.add(standUp(body, 9.6));
     const nd = new THREE.Mesh(new THREE.CylinderGeometry(.13, .03, 5.4, 14), new THREE.MeshStandardMaterial({ color: '#eaf6ff', metalness: 1, roughness: .18, envMap: T.env, envMapIntensity: 1.6 })); nd.position.y = -2.3; pen.add(nd); const tip = halo('#ffd24a', 7, 0); tip.position.y = -5; pen.add(tip); pen.rotation.z = -.16; pen.visible = false; o.add(pen);
     sets[3] = { o, pen, tip, drop: 0, flow: 0, glow: V(0, 1, 17), gc: ['#ff2010', '#ffb030'], reset() { this.drop = 0; this.flow = 0; tip.material.opacity = 0; }, update(dt, t) { const c = calm[3], v = lerp(1.6, 11, c); D.forEach((d, j) => { d.z += dt * d.v * v; if (d.z > 50) d.z -= 96; d.r += dt * d.w * lerp(.5, 1.5, c); _e.set(d.r, d.r * .7 + j, j); _m.compose(_v.set(d.x, d.y + Math.sin(t + j) * .3, d.z), _q.setFromEuler(_e), _w.setScalar(d.k)); I.setMatrixAt(j, _m); }); I.instanceMatrix.needsUpdate = true; m.uniforms.uE.value = lerp(.02, .14, c); m.uniforms.uCol.value.set('#8a1030').lerp(C('#ff2f3f'), c);
-      pen.visible = this.drop > .001; pen.position.set(1.2, lerp(24, 3.6, this.drop), 14); if (this.flow > 0) for (let k = 0; k < 3; k++) if (Math.random() < this.flow) { tip.getWorldPosition(_v); const f = rnd(4, 15); sparks.add(_v.x, _v.y, _v.z, F3.t.x * f + rnd(-4, 4), F3.t.y * f + rnd(-4, 3), F3.t.z * f + rnd(-4, 4), GOLD, rnd(.25, .8), rnd(1.4, 3), { drag: .5 }); } } };
+      pen.visible = this.drop > .001; pen.position.set(2.2, lerp(26, 2.2, this.drop), 19); if (this.flow > 0) for (let k = 0; k < 3; k++) if (Math.random() < this.flow) { tip.getWorldPosition(_v); const f = rnd(4, 15); sparks.add(_v.x, _v.y, _v.z, F3.t.x * f + rnd(-4, 4), F3.t.y * f + rnd(-4, 3), F3.t.z * f + rnd(-4, 4), GOLD, rnd(.25, .8), rnd(1.4, 3), { drag: .5 }); } } };
   }
   { // heart
     const o = group(4), h = new THREE.Group(), m = organic('#e0263f', '#ff9fd8', { emis: .16, rimK: 1.3 }), vm = organic('#ff8fd0', '#ffffff', { emis: 1.0, rimK: .4, tex: 0 }); h.add(new THREE.Mesh(geo('heart'), m), new THREE.Mesh(geo('heart_veins'), vm)); h.position.set(0, .2, 22); h.rotation.y = Math.PI; o.add(h);
     const hl = halo('#ff3f8f', 30, .35); hl.position.set(0, 0, 27); o.add(hl);
     const R = [0, 1, 2].map(() => { const r = new THREE.Mesh(new THREE.RingGeometry(.93, 1, 72), new THREE.MeshBasicMaterial({ color: '#ff7fd0', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false })); r.position.set(0, 0, 21); o.add(r); return r; });
-    sets[4] = { o, h, glow: V(0, 0, 17), gc: ['#ff2030', '#ff5fc4'], reset() {}, update(dt, t) { const b = U.uBeat.value, c = calm[4], j = (1 - c) * .06; h.scale.setScalar(4.1 * (1 + b * .085)); h.position.x = Math.sin(t * 37) * j; h.rotation.y = Math.PI + Math.sin(t * .5) * .22; vm.uniforms.uE.value = .35 + b * .9; m.uniforms.uE.value = .03 + b * .10; hl.material.opacity = .16 + b * .22; hl.material.color.set('#ff3020').lerp(C('#ff4fb0'), c); R.forEach((r, k) => { const q = (t * lerp(.9, .45, c) + k / 3) % 1; r.scale.setScalar(6 + q * 13); r.material.opacity = (1 - q) * .28 * c; }); } };
+    sets[4] = { o, h, glow: V(0, 0, 17), gc: ['#ff2030', '#ff5fc4'], reset() {}, update(dt, t) { const b = U.uBeat.value, c = calm[4], j = (1 - c) * .05; h.scale.setScalar(4.1 * (1 + b * .085)); h.position.x = Math.sin(t * 5) * j; h.rotation.y = Math.PI + Math.sin(t * .5) * .22; vm.uniforms.uE.value = .35 + b * .9; m.uniforms.uE.value = .03 + b * .10; hl.material.opacity = .16 + b * .22; hl.material.color.set('#ff3020').lerp(C('#ff4fb0'), c); R.forEach((r, k) => { const q = (t * lerp(.9, .45, c) + k / 3) % 1; r.scale.setScalar(6 + q * 13); r.material.opacity = (1 - q) * .28 * c; }); } };
   }
 }
 /** the pen was modelled leaning: find its long axis, stand it on its nose and centre it */
@@ -108,10 +108,10 @@ const GOLD = C('#ffc030'), F3 = mkFrame();
 const P = (s, x, y, z, o) => local(s, x, y, z, o);
 const SHOT = {
   title: (t, o) => { const a = Math.sin(t * .16) * .5 - .62; P(S.s + 1.5, Math.sin(a) * 9.6, 1.1 + Math.sin(t * .3) * .4, Math.cos(a) * 9.6, o.p); P(S.s, 0, .62, 0, o.l); o.f = 47; o.k = 0; },
-  chase: (t, o) => { P(S.s - 10.5, 2.4 + S.x * .5, 2.7 + Math.sin(t * .5) * .3, 0, o.p); P(S.s + 9, S.x * .5, -.2, 0, o.l); o.f = 62; o.k = 0; },
+  chase: (t, o) => { P(S.s - 11, -3 + S.x * .5, 2.8 + Math.sin(t * .5) * .3, 0, o.p); P(S.s + 9, S.x * .5, -.2, 0, o.l); o.f = 62; o.k = 0; },
   story: (t, o) => { const a = -.55 + Math.sin(t * .25) * .08; P(S.s, Math.sin(a) * 9.4 + .6, 1.5, Math.cos(a) * 9.4, o.p); P(S.s, .4, -1.35, 0, o.l); o.f = 44; o.k = 0; },
   look: (t, o) => { P(S.s, -5.6 + Math.sin(t * .2) * .5, 3 + Math.sin(t * .27) * .3, -12, o.p); P(S.s, 1.5, -1.1, 12, o.l); o.f = 54; o.k = .225; },
-  act: (t, o) => { P(S.s, -5, 2.5, -9.4, o.p); P(S.s, .6, -.4, 14, o.l); o.f = 56; o.k = .05; },
+
   end: (t, o) => { const a = -.42 + Math.sin(t * .2) * .10; P(S.s, Math.sin(a) * 10, .4, -Math.cos(a) * 10, o.p); P(S.s, .2, .6, 14, o.l); o.f = 52; o.k = .21; },
 };
 const mk = () => ({ p: V(0, 0, 0), l: V(0, 0, 0), f: 50, k: 0 }), A = mk(), B = mk(), Z = mk(), camS = { from: null, to: 'title', k: 1 };
@@ -187,13 +187,13 @@ function travel(i) {
   tl.to(S, { thrust: 1, duration: .8 }, 0); tl.to(S, { s: STATION[i], duration: i ? 6.4 : 4.2, ease: 'power2.inOut' }, .25); tl.to(S, { thrust: .25, duration: 1.4 }, '-=1.2');
   if (i > 0) tl.to(open, { [i - 1]: 1, duration: 1 }, .2);
 }
-function arrive(i) { const q = QUESTIONS[i]; S.phase = 'story'; S.s = STATION[i]; S.waitAt = performance.now(); shot('story', 2.2); ui.story({ name: q.place, story: q.story, n: i + 1 }); snd('alarm', { vol: .28 }); U.uFlash.value = .8; ui.alarm(1); }
-function question() { S.phase = 'question'; shot('look', 2); setMusic(.16); ui.question(S.i); ui.logBtn(true); snd('swoosh', { vol: .35 }); }
+function arrive(i) { const q = QUESTIONS[i]; S.phase = 'story'; S.s = STATION[i]; S.waitAt = performance.now(); shot('look', 2.4); ui.story({ name: q.place, story: q.story, n: i + 1 }); snd('alarm', { vol: .28 }); U.uFlash.value = .8; ui.alarm(1); }
+function question() { S.phase = 'question'; setMusic(.16); ui.question(S.i); ui.logBtn(true); snd('swoosh', { vol: .35 }); }
 
 function answer(k) {
   if (S.phase !== 'question' || S.log) return; const i = S.i, c = QUESTIONS[i].correct, ok = k === c; S.results[i] = ok; ui.reveal(k, c); ui.logBtn(false); snd(ok ? 'tone' : 'wrong', { vol: ok ? .6 : .5 }); ui.map(i, S.results); setMusic(.3);
-  const tl = timeline('act', () => { S.phase = 'explain'; ui.explain(i, ok); ui.logBtn(true); shot('look', 1.3); });
-  tl.call(() => { ui.hideCard(); shot('act', 1.1); }, null, 1.5);
+  const tl = timeline('act', () => { S.phase = 'explain'; ui.explain(i, ok); ui.logBtn(true); });
+  tl.call(() => { ui.hideCard(); }, null, 1.5);
   let t = 2.2;
   if (!ok) { // the reaction gets worse first
     tl.call(() => { if (quiet) return; ui.alarm(3); say('alarm', { vol: .5 }); S.shake = .34; U.uFlash.value = 1.4; say('hit', { vol: .5 }); }, null, t);
