@@ -115,12 +115,21 @@ const SHOT = {
   end: (t, o) => { const a = -.42 + Math.sin(t * .2) * .10; P(S.s, Math.sin(a) * 10, .4, -Math.cos(a) * 10, o.p); P(S.s, .2, .6, 14, o.l); o.f = 52; o.k = .21; },
 };
 const mk = () => ({ p: V(0, 0, 0), l: V(0, 0, 0), f: 50, k: 0 }), A = mk(), B = mk(), Z = mk(), camS = { from: null, to: 'title', k: 1 };
-function shot(name, dur = 1.6, ease = 'power2.inOut') { g.killTweensOf(camS); if (dur <= 0) { camS.from = null; camS.to = name; camS.k = 1; return; } Z.p.copy(A.p).sub(sub.position); Z.l.copy(A.l).sub(sub.position); Z.f = A.f; Z.k = A.k; camS.from = Z; camS.to = name; camS.k = 0; g.to(camS, { k: 1, duration: dur, ease }); }
+// positions relative to the submarine: angle around it, distance, height. Moving in these keeps the camera on a smooth orbit.
+const orb = () => ({ a: 0, r: 0, y: 0 }), OZ = orb(), OB = orb(), LZ = V(0, 0, 0), _r = V(0, 0, 0), _r2 = V(0, 0, 0), TAU = Math.PI * 2;
+const toOrb = (p, o) => { _r.copy(p).sub(sub.position); const x = _r.dot(F.x), z = _r.dot(F.t); o.a = Math.atan2(x, z); o.r = Math.hypot(x, z); o.y = _r.dot(F.y); };
+const toSub = (p, o) => { _r.copy(p).sub(sub.position); return o.set(_r.dot(F.x), _r.dot(F.y), _r.dot(F.t)); };
+const fromSub = (x, y, z, o) => o.copy(sub.position).addScaledVector(F.x, x).addScaledVector(F.y, y).addScaledVector(F.t, z);
+function shot(name, dur = 1.6, ease = 'sine.inOut') { g.killTweensOf(camS); if (dur <= 0) { camS.from = null; camS.to = name; camS.k = 1; return; } toOrb(A.p, OZ); toSub(A.l, LZ); Z.f = A.f; Z.k = A.k; camS.from = Z; camS.to = name; camS.k = 0; g.to(camS, { k: 1, duration: dur, ease }); }
 function camera(t, dt) {
   SHOT[camS.to](t, B); const k = camS.k;
-  if (camS.from && k < 1) { A.p.copy(Z.p).add(sub.position).lerp(B.p, k); A.l.copy(Z.l).add(sub.position).lerp(B.l, k); A.f = lerp(Z.f, B.f, k); A.k = lerp(Z.k, B.k, k); // arc around the submarine rather than through it
-    _v.copy(A.p).sub(sub.position); const d = _v.length(), min = 6.4 * Math.sin(k * Math.PI); if (d < min) A.p.addScaledVector(_v.normalize(), min - d); }
-  else { A.p.copy(B.p); A.l.copy(B.l); A.f = B.f; A.k = B.k; }
+  if (camS.from && k < 1) {
+    toOrb(B.p, OB); let da = (OB.a - OZ.a) % TAU; if (da > Math.PI) da -= TAU; if (da < -Math.PI) da += TAU;
+    const a = OZ.a + da * k, turn = Math.sin(k * Math.PI) * Math.min(1, Math.abs(da) / 2), d = lerp(OZ.r, OB.r, k) * (1 - .12 * turn);
+    fromSub(Math.sin(a) * d, lerp(OZ.y, OB.y, k), Math.cos(a) * d, A.p);
+    toSub(B.l, _r2).lerpVectors(LZ, _r2, k).multiplyScalar(1 - .75 * turn); fromSub(_r2.x, _r2.y, _r2.z, A.l); // eyes stay on the submarine while circling it
+    A.f = lerp(Z.f, B.f, k); A.k = lerp(Z.k, B.k, k);
+  } else { A.p.copy(B.p); A.l.copy(B.l); A.f = B.f; A.k = B.k; }
   cam.position.copy(A.p); if (S.shake > .001) { cam.position.x += Math.sin(t * 47) * S.shake; cam.position.y += Math.sin(t * 59 + 1) * S.shake; }
   cam.lookAt(A.l); cam.fov = A.f; cam.aspect = vw / vh; cam.setViewOffset(vw, vh, A.k * vw, 0, vw, vh); cam.updateMatrixWorld();
 }
@@ -166,7 +175,7 @@ function startMusic() { if (music) return; music = snd('music', { vol: .32, loop
 function start() { if (S.phase !== 'title') return; sfx.unlock(); startMusic(); S.phase = 'log'; S.log = true; ui.title(false); ui.log(true); snd('swoosh', { vol: .4 }); }
 function openLog() { if (S.log || !['question', 'explain'].includes(S.phase)) return; S.log = true; ui.log(true); }
 function logDone() { S.log = false; ui.log(false); if (S.phase === 'log') mission(); }
-function mission() { S.phase = 'story'; S.i = -1; S.waitAt = performance.now(); shot('story', 1.6); ui.story(MISSION); ui.map(-1, S.results); }
+function mission() { S.phase = 'story'; S.i = -1; S.waitAt = performance.now(); shot('story', 1.8); ui.story(MISSION); ui.map(-1, S.results); }
 function onward() { // a click on the story
   if (S.phase !== 'story' || performance.now() - S.waitAt < 500) return; ui.hideStory(); snd('click', { vol: .5 });
   if (S.i < 0) travel(0); else question();
@@ -174,12 +183,12 @@ function onward() { // a click on the story
 function travel(i) {
   const tl = timeline('travel', () => arrive(i)); S.i = i; ui.map(i, S.results); ui.logBtn(false); setMusic(.36); S.beatRate = i === 4 ? 1.9 : 1.1;
   if (i > 0) open[i - 1] = Math.max(open[i - 1], .72);
-  tl.call(() => { say('dive', { vol: .55 }); say('swoosh', { vol: .45 }); }, null, .05); tl.call(() => shot('chase', 1.5), null, 0);
+  tl.call(() => { say('dive', { vol: .55 }); say('swoosh', { vol: .45 }); }, null, .05); tl.call(() => shot('chase', 2.2), null, 0);
   tl.to(S, { thrust: 1, duration: .8 }, 0); tl.to(S, { s: STATION[i], duration: i ? 6.4 : 4.2, ease: 'power2.inOut' }, .25); tl.to(S, { thrust: .25, duration: 1.4 }, '-=1.2');
   if (i > 0) tl.to(open, { [i - 1]: 1, duration: 1 }, .2);
 }
-function arrive(i) { const q = QUESTIONS[i]; S.phase = 'story'; S.s = STATION[i]; S.waitAt = performance.now(); shot('story', 1.5); ui.story({ name: q.place, story: q.story, n: i + 1 }); snd('alarm', { vol: .28 }); U.uFlash.value = .8; ui.alarm(1); }
-function question() { S.phase = 'question'; shot('look', 1.6); setMusic(.16); ui.question(S.i); ui.logBtn(true); snd('swoosh', { vol: .35 }); }
+function arrive(i) { const q = QUESTIONS[i]; S.phase = 'story'; S.s = STATION[i]; S.waitAt = performance.now(); shot('story', 2.2); ui.story({ name: q.place, story: q.story, n: i + 1 }); snd('alarm', { vol: .28 }); U.uFlash.value = .8; ui.alarm(1); }
+function question() { S.phase = 'question'; shot('look', 2); setMusic(.16); ui.question(S.i); ui.logBtn(true); snd('swoosh', { vol: .35 }); }
 
 function answer(k) {
   if (S.phase !== 'question' || S.log) return; const i = S.i, c = QUESTIONS[i].correct, ok = k === c; S.results[i] = ok; ui.reveal(k, c); ui.logBtn(false); snd(ok ? 'tone' : 'wrong', { vol: ok ? .6 : .5 }); ui.map(i, S.results); setMusic(.3);

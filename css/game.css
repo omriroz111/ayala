@@ -30,8 +30,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#070417}
 #load i{display:block;height:100%;width:0;border-radius:9em;background:linear-gradient(90deg,var(--pink),var(--gold))}
 /* title */
 #title{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(var(--u)*5) 0 calc(var(--u)*4)}
-#title h1{font-weight:900;font-size:calc(var(--u)*17);line-height:1;color:#fff;letter-spacing:-.015em;text-align:center;text-shadow:0 0 .05em #bff8ff,0 0 .2em rgba(84,240,255,.85),0 0 .55em rgba(60,130,255,.7),0 .05em .12em rgba(0,0,0,.6)}
-#title h2{margin-top:calc(var(--u)*1.6);text-align:center;font-weight:700;font-size:calc(var(--u)*4.2);color:#ffd9f1;text-shadow:0 0 .5em rgba(255,60,170,.9),0 .06em .2em rgba(0,0,0,.8)}
+#title::before{content:'';position:absolute;inset:0 0 auto;height:44%;z-index:-1;background:radial-gradient(ellipse 60% 74% at 50% 28%,rgba(6,5,26,.9),rgba(6,5,26,.6) 50%,transparent 100%)}
+#title h1{font-weight:900;font-size:calc(var(--u)*17);line-height:1.12;letter-spacing:0;word-spacing:.06em;text-align:center}
+#title h1 span{position:relative;display:inline-block;color:transparent;background:linear-gradient(180deg,#fff 22%,#bdf6ff 52%,#4fd6f5 86%);-webkit-background-clip:text;background-clip:text}
+#title h1 .w1{background-image:linear-gradient(180deg,#fff3c4 20%,#ffcf4d 52%,#ff9626 86%)}
+#title h1 span::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;color:#0a0a2c;-webkit-text-stroke:.13em #0a0a2c;stroke-linejoin:round;text-shadow:0 0 .14em rgba(70,200,255,.55),0 .05em .06em rgba(0,0,0,.6)}
+#title h2{display:flex;align-items:center;gap:calc(var(--u)*2);width:max-content;margin:calc(var(--u)*1) auto 0;padding:calc(var(--u)*.9) calc(var(--u)*3.2);border-radius:99em;background:rgba(9,10,40,.86);box-shadow:inset 0 0 0 calc(var(--u)*.22) rgba(84,224,255,.55);font-weight:700;font-size:calc(var(--u)*3.9);line-height:1.25;color:#fff}
+#title h2 b{color:#7feaff;font-weight:700}
+#title h2 span{padding-inline-start:calc(var(--u)*2);border-inline-start:calc(var(--u)*.25) solid rgba(255,255,255,.35)}
 #title footer{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*2.4)}
 #title .btn{font-size:calc(var(--u)*5.6)!important;padding:calc(var(--u)*1.4) calc(var(--u)*8)!important}
 .cred{font-weight:700;font-size:calc(var(--u)*2.9);color:#fff;text-shadow:0 .08em .3em #000,0 0 .8em #000}.cred b{color:var(--gold);font-weight:900}

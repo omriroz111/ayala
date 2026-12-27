@@ -28,8 +28,9 @@ export function makeUI(root, on) {
   // loading
   const bar = el('i'), loadP = el('p', '', 'מכינים את הצוללת'), load = el('div', '#load', loadP, el('div', '', bar)); load.classList.add('scr');
   // title
+  const word = (h, ...w) => { w.forEach((t, k) => { const s = el('span', 'w' + k, t); s.dataset.t = t; h.append(s, k < w.length - 1 ? ' ' : ''); }); return h; };
   const cred = () => { const p = el('p', 'cred', 'יצרו: '); p.append(el('b', '', CREDITS)); return p; };
-  const title = el('div', '#title', el('div', '', el('h1', '', 'צוללת הצלה'), el('h2', '', 'משימה בתוך הגוף: אלרגיה ואנאפילקסיס')), el('footer', '', btn('יוצאים לדרך', IC.next, () => on.start()), cred())); title.classList.add('scr');
+  const title = el('div', '#title', el('div', '', word(el('h1'), 'צוללת', 'הצלה'), el('h2', '', el('b', '', 'משימה בתוך הגוף'), el('span', '', 'אלרגיה ואנאפילקסיס'))), el('footer', '', btn('יוצאים לדרך', IC.next, () => on.start()), cred())); title.classList.add('scr');
   // story
   const sB = el('b'), sI = el('i'), sP = el('p'), story = el('div', '#story', el('div', 'tag', sB, sI), sP, el('small', '', 'לחצו להמשך')); story.classList.add('pan');
   // question + explanation
