@@ -1,0 +1,23 @@
+Sound credits. All files were trimmed, level matched and converted to mp3.
+
+music.mp3
+  "Vastness" by Andrew Ev | https://assets.mixkit.co/music/184/184.mp3
+  Licence: Mixkit Stock Music Free License (https://mixkit.co/license/#musicFree)
+
+Licence of the files below: Mixkit Sound Effects Free License (https://mixkit.co/license/#sfxFree)
+deep.mp3  "Sci fi machine deep hum" | https://assets.mixkit.co/active_storage/sfx/2137/2137-preview.mp3
+beat.mp3  "Human single heart beat" | https://assets.mixkit.co/active_storage/sfx/490/490-preview.mp3
+laser.mp3  "Laser cannon shot" | https://assets.mixkit.co/active_storage/sfx/1678/1678-preview.mp3
+dive.mp3  "Deep water bubbles" | https://assets.mixkit.co/active_storage/sfx/1321/1321-preview.mp3
+acid.mp3  "Bubbling volcano lava" | https://assets.mixkit.co/active_storage/sfx/2440/2440-preview.mp3
+alarm.mp3  "Alert alarm" | https://assets.mixkit.co/active_storage/sfx/1005/1005-preview.mp3
+power.mp3  "Sci fi plasma gun power up" | https://assets.mixkit.co/active_storage/sfx/1679/1679-preview.mp3
+tone.mp3  "Bubbly achievement tone" | https://assets.mixkit.co/active_storage/sfx/3193/3193-preview.mp3
+swoosh.mp3  "Long sweeping air swoosh" | https://assets.mixkit.co/active_storage/sfx/167/167-preview.mp3
+hit.mp3  "Hard horror hit drum" | https://assets.mixkit.co/active_storage/sfx/565/565-preview.mp3
+pop.mp3  "Click balloon small burst" | https://assets.mixkit.co/active_storage/sfx/3070/3070-preview.mp3
+wrong.mp3  "Trombone disappoint" | https://assets.mixkit.co/active_storage/sfx/744/744-preview.mp3
+relief.mp3  "Relaxing harp sweep" | https://assets.mixkit.co/active_storage/sfx/2628/2628-preview.mp3
+click.mp3  "Classic click" | https://assets.mixkit.co/active_storage/sfx/1117/1117-preview.mp3
+injection.mp3  "Classic click + Air freshener spray (1890)" | https://assets.mixkit.co/active_storage/sfx/1117/1117-preview.mp3
+cheer.mp3  "Animated small group applause" | https://assets.mixkit.co/active_storage/sfx/523/523-preview.mp3
